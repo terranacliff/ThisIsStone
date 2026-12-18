@@ -1,14 +1,35 @@
 package me.psiber.thisisstone.init;
 
-import me.psiber.thisisstone.block.*;
+import me.psiber.thisisstone.block.GenericSlabBlock;
+import me.psiber.thisisstone.block.GenericStairBlock;
+import me.psiber.thisisstone.block.GenericWallBlock;
+import me.psiber.thisisstone.block.GenericStoneBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ThisIsStoneModBlocks {
 
    public static final DeferredRegister<Block> REGISTRY = DeferredRegister.createBlocks("this_is_stone");
+
+   public static final DeferredHolder<Block, GenericStoneBlock> POLISHED_BRECCIA =
+        REGISTRY.register("polished_breccia",
+                () -> new GenericStoneBlock(1.2F, 5.0F, SoundType.STONE));
+
+   public static final DeferredHolder<Block, GenericSlabBlock> POLISHED_BRECCIA_SLAB =
+        REGISTRY.register("polished_breccia_slab",
+                () -> new GenericSlabBlock(1.2F, 5.0F, SoundType.STONE));
+
+   public static final DeferredHolder<Block, GenericStairBlock> POLISHED_BRECCIA_STAIRS =
+        REGISTRY.register("polished_breccia_stairs",
+                () -> new GenericStairBlock(1.2F, 5.0F, SoundType.STONE));
+
+   public static final DeferredHolder<Block, GenericWallBlock> POLISHED_BRECCIA_WALL =
+        REGISTRY.register("polished_breccia_wall",
+                () -> new GenericWallBlock(1.2F, 5.0F, SoundType.STONE));
+                     
+
 
    static{
 
